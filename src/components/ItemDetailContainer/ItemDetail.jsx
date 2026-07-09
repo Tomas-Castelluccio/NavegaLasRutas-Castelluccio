@@ -1,10 +1,20 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import ItemCount from "./ItemCount";
+import Spinner from "../Spinner/Spinner";
+import { useCart } from "../../context/CartContext";
 
-function ItemDetail({ product }) {
-  const { marca, modelo, anio, motor, aspiracion, cilindrada, potencia, traccion, peso, millaje, precio, img } = product;
+function ItemDetail({ product, loading }) {
+  const [added, setAdded] = useState(false);
+  const { addItem } = useCart();
+
+  if (loading) return <Spinner text="Cargando detalle..." />;
+  if (!product) return <p className="text-center m-10">Producto no encontrado</p>;
+  const { marca, modelo, anio, motor, aspiracion, cilindrada, potencia, traccion, peso, millaje, precio, img, stock } = product;
 
   function handleAdd(quantity) {
-    alert(`Agregaste ${quantity} unidad(es) de ${marca} ${modelo} al carrito`);
+    addItem(product, quantity);
+    setAdded(true);
   }
 
   return (
@@ -32,7 +42,19 @@ function ItemDetail({ product }) {
           <p className="text-3xl font-bold">${precio?.toLocaleString("es-AR")}</p>
 
           <div className="card-actions justify-end mt-4">
-            <ItemCount stock={10} initial={1} onAdd={handleAdd} />
+            {added ? (
+              <div className="flex flex-col items-center gap-3 w-full">
+                <p className="text-success font-semibold">
+                  Agregaste {marca} {modelo} al carrito
+                </p>
+                <div className="flex gap-2 w-full">
+                  <Link to="/cart" className="btn btn-primary flex-1">Ver carrito</Link>
+                  <Link to="/" className="btn btn-outline btn-primary flex-1">Seguir comprando</Link>
+                </div>
+              </div>
+            ) : (
+              <ItemCount stock={stock} initial={1} onAdd={handleAdd} />
+            )}
           </div>
         </div>
       </div>

@@ -20,11 +20,7 @@ function ItemDetailContainer() {
     return () => { cancelled = true; };
   }, [id]);
 
-  if (loading) return <p className="text-center m-10">Cargando detalle...</p>;
-
-  if (!product) return <p className="text-center m-10">Producto no encontrado</p>;
-
-  return <ItemDetail product={product} />;
+  return <ItemDetail product={product} loading={loading} />;
 }
 
 export default ItemDetailContainer;

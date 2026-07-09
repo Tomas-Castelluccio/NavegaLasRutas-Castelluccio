@@ -13,9 +13,7 @@ function ItemListContainer({ text }) {
     });
   }, []);
 
-  if (loading) return <p className="text-center m-10">Cargando vehículos...</p>;
-
-  return <ItemList vehicles={vehicles} text={text} />;
+  return <ItemList vehicles={vehicles} loading={loading} text={text} />;
 }
 
 export default ItemListContainer;
